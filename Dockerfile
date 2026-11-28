@@ -35,6 +35,13 @@ COPY --from=build /app/apps/web/dist ./apps/web/dist
 COPY apps/api/drizzle ./apps/api/drizzle
 RUN mkdir -p /app/data && chown -R node:node /app/data
 USER node
+# Create, migrate and seed the embedded database at build time. PGlite's first-time setup needs ~800 MB,
+# which would crash a 512 MB instance; reopening an existing database needs far less (~370 MB).
+# No admin account is created here: it is added at startup from the runtime ADMIN_PASSWORD.
+RUN SESSION_SECRET=build-time-only-placeholder-secret-not-used-at-runtime \
+    node apps/api/dist/scripts/seed.js
+# Keep the JS heap small so the whole process fits comfortably in 512 MB.
+ENV NODE_OPTIONS=--max-old-space-size=160
 EXPOSE 3003
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD node -e "fetch('http://127.0.0.1:3003/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
