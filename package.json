@@ -1,0 +1,26 @@
+{
+  "name": "launchkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LaunchKit: a production-style SaaS starter (PostgreSQL, Fastify, React, Node) with auth, teams, Stripe subscriptions, admin dashboard and CI.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/api & npm run dev --workspace apps/web",
+    "dev:api": "npm run dev --workspace apps/api",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspaces",
+    "start": "npm run start --workspace apps/api",
+    "test": "npm test --workspace apps/api",
+    "typecheck": "npm run typecheck --workspaces",
+    "db:generate": "npm run db:generate --workspace apps/api",
+    "db:migrate": "npm run db:migrate --workspace apps/api",
+    "db:seed": "npm run db:seed --workspace apps/api",
+    "demo:reset": "npm run demo:reset --workspace apps/api"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

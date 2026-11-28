@@ -1,0 +1,43 @@
+# Production-like local stack: Postgres + the app container (API serving the built SPA).
+#   docker compose up --build   ->  http://localhost:3003
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: launchkit
+      POSTGRES_PASSWORD: launchkit
+      POSTGRES_DB: launchkit
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U launchkit"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3003:3003"
+    environment:
+      DATABASE_URL: postgres://launchkit:launchkit@db:5432/launchkit
+      APP_URL: http://localhost:3003
+      # Replace both before exposing this anywhere.
+      SESSION_SECRET: change-me-to-a-long-random-string-at-least-32-chars
+      ADMIN_PASSWORD: change-me-admin-password
+      # Local HTTP only: real deployments sit behind HTTPS and keep Secure cookies on.
+      COOKIE_SECURE: "false"
+      DEV_OUTBOX_ENABLED: "true"
+      # Optional real Stripe (test mode):
+      # STRIPE_SECRET_KEY: sk_test_...
+      # STRIPE_WEBHOOK_SECRET: whsec_...
+      # STRIPE_PRICE_PRO: price_...
+      # STRIPE_PRICE_TEAM: price_...
+
+volumes:
+  pgdata:
