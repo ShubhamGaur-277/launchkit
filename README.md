@@ -1,5 +1,7 @@
 # LaunchKit: production-style SaaS starter
 
+![launchkit overview](docs/cover.png)
+
 A complete, multi-tenant B2B SaaS foundation: secure authentication, teams with roles, Stripe subscriptions with plan limits, a real CRUD feature, an admin dashboard with MRR, Docker and CI. It runs with **zero setup** (embedded Postgres + simulated Stripe) and switches to real Postgres and Stripe test mode with environment variables.
 
 **Stack:** Node.js 22 · TypeScript · Fastify 5 · Drizzle ORM · PostgreSQL (or PGlite) · Stripe · React 19 · React Router · Vite · Vitest · Docker · GitHub Actions
