@@ -1,0 +1,20 @@
+# Render Blueprint: free public demo with simulated billing and the one-click demo account.
+services:
+  - type: web
+    name: launchkit-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_URL
+        value: https://launchkit-demo.onrender.com
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: SEED_ON_START
+        value: "true"
